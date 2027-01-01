@@ -3,9 +3,12 @@ import mlx_whisper
 import subprocess
 from langchain_ollama import ChatOllama
 from langchain_core.messages import SystemMessage,HumanMessage
-from agent import app
+from core.agent import app
 import time
 from langgraph.types import Command
+from dotenv import load_dotenv
+import os
+load_dotenv()
 
 VOICE="Daniel"
 SAMPLE_RATE = 16000
@@ -14,8 +17,8 @@ DURATION = 10
 
 
 LLM=ChatOllama(
-    model="qwen3:8b",
-    temperature=0,
+    model=os.getenv('MODEL'),
+    temperature=0.7,
     reasoning=False
 )
 
