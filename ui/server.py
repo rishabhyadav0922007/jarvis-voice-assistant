@@ -1,13 +1,11 @@
 import os
-
 import uvicorn
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse
 from langchain_core.messages import HumanMessage, ToolMessage
 from langgraph.types import Command
 from pydantic import BaseModel
-
-from agent import app as agent_app
+from core.agent import app as agent_app
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 CONFIG = {"configurable": {"thread_id": "jarvis-web"}}
@@ -95,6 +93,14 @@ def stop():
     except Exception:
         pass
     return {"type": "reply", "text": "", "tools": []}
+@api.get('/health')
+def health():
+    try:
+        return {
+            'status':'alive'
+        },200
+    except Exception as e:
+        return str(e)
 
 
 if __name__ == "__main__":
